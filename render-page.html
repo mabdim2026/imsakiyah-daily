@@ -1403,7 +1403,7 @@ window.renderFromPayload=async function(payload){
   showCalendarMeta=payload.texts&&payload.texts.showCalendarMeta!==false;
   occasions=[];dailyDuas=[];ramadanRows=[];dailyDuasReady=false;dailyDuaActive=!!(payload.flags&&payload.flags.dailyDuaActive);occasionsActive=!!(payload.flags&&payload.flags.occasionsActive);
   background=null;backgroundUrl='';backgroundReady=false;
-  if(payload.backgroundUrl){background=String(payload.backgroundUrl);setBackgroundSource(background);await new Promise(resolve=>{const started=Date.now();(function wait(){if(backgroundReady||Date.now()-started>15000)return resolve();setTimeout(wait,50)})()})}
+  if(payload.backgroundUrl||d.backgroundUrl){background=String(payload.backgroundUrl||d.backgroundUrl);setBackgroundSource(background);await new Promise(resolve=>{const started=Date.now();(function wait(){if(backgroundReady||Date.now()-started>15000)return resolve();setTimeout(wait,50)})()})}
   if(document.fonts&&document.fonts.ready)await document.fonts.ready;
   draw();
   if(String((designObj()||{}).id||'')!==id)throw new Error('لم يتم تطبيق التصميم المطلوب: '+id);
