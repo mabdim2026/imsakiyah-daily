@@ -1215,10 +1215,10 @@ function normalizeAlignment(p){if(!alignmentActive)return;const visibleKeys=new 
   const legacy={gregorian:{x:150,y:270},gregorianMonth:{x:300,y:270},hijri:{x:450,y:270},hijriMonth:{x:600,y:270},day:{x:380,y:350}};
   fields.forEach((f,i)=>{
     const b=Object.assign({x:380,y:430+i*76},defaults[f.key]||{}),isPrayerTime=f.type==='time'||/^(?:imsak|fajr|sunrise|dhuhr|asr|maghrib|isha)$/.test(f.key),isMonthMeta=f.key==='gregorianMonth'||f.key==='hijriMonth';
-    if(!layout[d.id][f.key])layout[d.id][f.key]=Object.assign({x:b.x,y:b.y,size:f.key==='dua'?24:25,color:d.ink,font:'Tahoma'},b);
+    if(!layout[d.id][f.key])layout[d.id][f.key]=Object.assign({x:b.x,y:b.y,size:f.key==='dua'?24:25,color:d.ink,font:f.font||'Tahoma'},b);
     const z=layout[d.id][f.key],old=legacy[f.key];
     if(old&&Number(z.x)===old.x&&Number(z.y)===old.y){z.x=b.x;z.y=b.y;if(!z.userResized&&Number(z.w)===205)z.w=isMonthMeta?319:209;if(!z.userResized&&Number(z.h)===108)z.h=isMonthMeta?66:108}
-    z.size=z.size||(f.key==='dua'?24:25);if(isPrayerTime&&!z.userResized&&Number(z.w||0)>=600)z.w=260;z.w=z.w||(isPrayerTime?260:(isMonthMeta?319:(metaKeysForSize.includes(f.key)?209:651)));if(isPrayerTime&&!z.userResized&&Number(z.h||0)>140)z.h=76;z.h=z.h||(isPrayerTime?76:(isMonthMeta?66:(metaKeysForSize.includes(f.key)?108:(f.key==='dua'?144:66))));
+    z.size=z.size||(f.key==='dua'?24:25);z.font=z.font||f.font||'Tahoma';if(isPrayerTime&&!z.userResized&&Number(z.w||0)>=600)z.w=260;z.w=z.w||(isPrayerTime?260:(isMonthMeta?319:(metaKeysForSize.includes(f.key)?209:651)));if(isPrayerTime&&!z.userResized&&Number(z.h||0)>140)z.h=76;z.h=z.h||(isPrayerTime?76:(isMonthMeta?66:(metaKeysForSize.includes(f.key)?108:(f.key==='dua'?144:66))));
     z.color=z.color||d.ink;z.font=z.font||'Tahoma';z.labelX=z.labelX==null?(f.key==='gregorian'||f.key==='hijri'||f.key==='day'?b.x:b.x+160):z.labelX;z.labelY=z.labelY==null?(f.key==='gregorian'||f.key==='hijri'||f.key==='day'?b.y-22:b.y):z.labelY;z.valueX=z.valueX==null?(f.key==='gregorian'||f.key==='hijri'||f.key==='day'?b.x:b.x-160):z.valueX;z.valueY=z.valueY==null?(f.key==='gregorian'||f.key==='hijri'||f.key==='day'?b.y+18:b.y):z.valueY;
   });
   const imsakPosition=layout[d.id].imsak,fajrPosition=layout[d.id].fajr;if(imsakPosition&&fajrPosition){const expectedImsakY=Number(fajrPosition.y)-75;if(Number.isFinite(expectedImsakY)&&Number(imsakPosition.y)>expectedImsakY+30)imsakPosition.y=expectedImsakY}return layout[d.id]
